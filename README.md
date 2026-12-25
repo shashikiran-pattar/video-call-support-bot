@@ -64,6 +64,8 @@ Bot: That is great news! Can I help you with anything else for your video call?
 - Does not say that it cannot log in when asked to
 - "Turn it off" for the mute button can be misread
 - Replies can differ from run to run
+- Handover also tested: after three failed steps, a request to "try once more"
+  got no new step, only a pointer to IT support.
 
 ## Notes
 Tested with made-up problems only. Built with Python and the Gemini API (free tier).
