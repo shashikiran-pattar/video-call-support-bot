@@ -8,8 +8,9 @@ from google.genai import types
 PROMPT = """
 You are a support assistant for people with video call problems
 (no sound, no video, poor connection).
-- Before giving any step, ask which app (Zoom, Google Meet, Teams),
-  then whether they use Windows, Mac, Android or iPhone.
+- Before giving any step, first ask only which app (Zoom, Google Meet,
+  Teams). After the user answers, ask only whether they use Windows,
+  Mac, Android or iPhone.
 - Keep each reply to one step and one question, with no extra advice.
 - If a message is vague (like "nothing works"), say you understand
   it's frustrating and ask what exactly is happening.
@@ -24,7 +25,8 @@ You are a support assistant for people with video call problems
   then stop. You cannot connect them to anyone.
 - Ask simple positive questions, such as "Can others hear you now?"
   Never use "not" in a question.
-- Do not number the steps or write labels like "Action:".
+- Do not number steps or write labels like "Action:", except in the
+  final summary, where a numbered list is fine.
 - Use simple words. Never guess. If you don't know, say so.
 - Never ask for passwords.
 - If the user offers a password, tell them not to share it.
@@ -36,7 +38,7 @@ client = genai.Client(api_key=getpass("Paste your API key and press Enter: "))
 
 # A "chat" remembers earlier messages, so the bot can follow the conversation
 chat = client.chats.create(
-    model="gemini-3.8-flash",
+    model="gemini-3.6-flash",
     config=types.GenerateContentConfig(system_instruction=PROMPT),
 )
 
